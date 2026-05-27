@@ -2,7 +2,20 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { SessionProvider } from "@/components/providers/SessionProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { getSiteSettings } from "@/lib/content";
+
+const noFlashThemeScript = `
+  (function() {
+    try {
+      var theme = localStorage.getItem('chinonso-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    } catch(e) {}
+  })();
+`;
 
 const defaultTitle = "Chinonso Daniel — Gospel Executive, Author & Founder";
 const defaultDescription =
@@ -51,6 +64,11 @@ export async function generateMetadata(): Promise<Metadata> {
       index: true,
       follow: true,
     },
+    icons: {
+      icon: "/favicon.png",
+      shortcut: "/favicon.png",
+      apple: "/favicon.png",
+    },
   };
 }
 
@@ -64,7 +82,11 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.png" type="image/png" />
+      </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: noFlashThemeScript }} />
         {gaId && (
           <>
             <Script
@@ -81,7 +103,9 @@ export default async function RootLayout({
             </Script>
           </>
         )}
-        <SessionProvider>{children}</SessionProvider>
+        <ThemeProvider>
+          <SessionProvider>{children}</SessionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

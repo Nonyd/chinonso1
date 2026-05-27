@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const navItems = [
   { label: "Story", href: "/about" },
@@ -73,13 +75,7 @@ export function Navbar() {
         className="h-full max-w-screen-2xl mx-auto px-10 md:px-16 flex items-center justify-between"
         aria-label="Main navigation"
       >
-        <Link
-          href="/"
-          className="font-display text-[19px] font-light text-cream-600 tracking-wide hover:text-gold-600 transition-colors duration-300"
-          aria-label="Chinonso Daniel — Home"
-        >
-          Chinonso<span className="text-gold-600">.</span>me
-        </Link>
+        <Logo height={32} />
 
         <ul className="hidden md:flex items-center gap-10" role="list">
           {navItems.map((item) => (
@@ -99,24 +95,30 @@ export function Navbar() {
           ))}
         </ul>
 
-        <Link
-          href="/books"
-          className="hidden md:inline-flex font-body text-label-sm uppercase-track text-navy-700 bg-gold-600 hover:bg-gold-500 px-6 py-3 transition-colors duration-300"
-        >
-          Get the books
-        </Link>
+        <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle />
+          <Link
+            href="/books"
+            className="font-body text-label-sm uppercase-track text-navy-700 bg-gold-600 hover:bg-gold-500 px-6 py-3 transition-colors duration-300"
+          >
+            Get the books
+          </Link>
+        </div>
 
-        <button
-          className="md:hidden text-cream-600 p-2"
-          aria-label="Open menu"
-          type="button"
-        >
-          <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
-            <line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" strokeWidth="1" />
-            <line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" strokeWidth="1" />
-            <line x1="0" y1="13" x2="20" y2="13" stroke="currentColor" strokeWidth="1" />
-          </svg>
-        </button>
+        <div className="md:hidden flex items-center gap-3">
+          <ThemeToggle />
+          <button
+            className="text-cream-600 p-2"
+            aria-label="Open menu"
+            type="button"
+          >
+            <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+              <line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" strokeWidth="1" />
+              <line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" strokeWidth="1" />
+              <line x1="0" y1="13" x2="20" y2="13" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          </button>
+        </div>
       </nav>
     </header>
   );

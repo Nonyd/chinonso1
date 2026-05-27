@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { Logo } from "@/components/ui/Logo";
 
 const footerLinks = [
   { label: "Story", href: "/about" },
@@ -31,12 +32,7 @@ export async function Footer() {
       <div className="max-w-screen-2xl mx-auto px-10 md:px-16 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           <div>
-            <Link
-              href="/"
-              className="font-display text-[22px] font-light text-cream-600 hover:text-gold-600 transition-colors duration-300"
-            >
-              Chinonso<span className="text-gold-600">.</span>me
-            </Link>
+            <Logo height={28} />
             <p className="font-body font-light text-body-sm text-navy-300 mt-3 max-w-[240px] leading-relaxed">
               {tagline}
             </p>
