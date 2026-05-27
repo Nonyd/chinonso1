@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ADMIN AUTH ───────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ─── BOOKS ────────────────────────────────────────────────────
+
+model Book {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  excerpt     String?
+  coverImage  String?
+  fileUrl     String
+  priceNgn    Float
+  priceUsd    Float
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  totalSales  Int      @default(0)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── ORDERS ───────────────────────────────────────────────────
+
+model Order {
+  id              String        @id @default(cuid())
+  bookId          String
+  book            Book          @relation(fields: [bookId], references: [id])
+  buyerName       String
+  buyerEmail      String
+  currency        Currency
+  amountPaid      Float
+  paymentMethod   PaymentMethod
+  paymentStatus   PaymentStatus @default(PENDING)
+  paystackRef     String?       @unique
+  bankTransferRef String?
+  downloadToken   String?       @unique
+  tokenExpiresAt  DateTime?
+  downloadCount   Int           @default(0)
+  emailSent       Boolean       @default(false)
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+enum Currency {
+  NGN
+  USD
+}
+
+enum PaymentMethod {
+  PAYSTACK
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+// ─── WRITING / BLOG ───────────────────────────────────────────
+
+model Post {
+  id          String       @id @default(cuid())
+  title       String
+  slug        String       @unique
+  excerpt     String?
+  content     String
+  coverImage  String?
+  category    PostCategory
+  published   Boolean      @default(false)
+  featured    Boolean      @default(false)
+  readingTime Int?
+  views       Int          @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+enum PostCategory {
+  FAITH
+  MUSIC_INDUSTRY
+  TECHNOLOGY
+  LIFE
+  ENTREPRENEURSHIP
+}
+
+// ─── CONTACT MESSAGES ─────────────────────────────────────────
+
+model Message {
+  id          String      @id @default(cuid())
+  name        String
+  email       String
+  subject     String?
+  inquiryType InquiryType
+  body        String
+  read        Boolean     @default(false)
+  repliedAt   DateTime?
+  createdAt   DateTime    @default(now())
+}
+
+enum InquiryType {
+  GENERAL
+  SPEAKING
+  CONSULTING
+  PRESS
+  COLLABORATION
+  OTHER
+}
+
+// ─── CMS / PAGE CONTENT ───────────────────────────────────────
+
+model PageContent {
+  id        String   @id @default(cuid())
+  page      String
+  section   String
+  key       String
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@unique([page, section, key])
+}
+
+// ─── SITE SETTINGS ────────────────────────────────────────────
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// ─── MEDIA LIBRARY ────────────────────────────────────────────
+
+model MediaFile {
+  id           String    @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  url          String
+  type         MediaType
+  createdAt    DateTime  @default(now())
+}
+
+enum MediaType {
+  IMAGE
+  DOCUMENT
+  BOOK_FILE
+}
+
+// ─── ANALYTICS ────────────────────────────────────────────────
+
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  referrer  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+}
