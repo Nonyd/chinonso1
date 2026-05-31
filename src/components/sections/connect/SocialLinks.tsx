@@ -72,7 +72,7 @@ export function SocialLinks({ socials }: SocialLinksProps) {
             href={socials[social.key]}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-4 py-3 border border-half border-navy-600 text-navy-300 hover:border-gold-600 hover:text-gold-600 transition-colors duration-300"
+            className="flex items-center gap-3 px-4 py-3 border border-half border-navy-600 text-navy-300 hover:border-gold-600 hover:text-gold-600 transition-colors duration-300 cursor-pointer"
             aria-label={`Visit ${social.label}`}
           >
             {social.icon}

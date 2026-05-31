@@ -29,20 +29,30 @@ export async function Footer() {
 
   return (
     <footer className="bg-navy-900 border-t border-half border-navy-600">
-      <div className="max-w-screen-2xl mx-auto px-10 md:px-16 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div>
+      {/* Main footer grid */}
+      <div className="max-w-screen-2xl mx-auto px-10 md:px-16 pt-20 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-12 md:gap-20 mb-16">
+
+          {/* Brand column */}
+          <div className="max-w-[300px]">
             <Logo height={28} />
-            <p className="font-body font-light text-body-sm text-navy-300 mt-3 max-w-[240px] leading-relaxed">
+            <p className="font-body font-light text-body-sm text-navy-300 mt-5 leading-relaxed">
               {tagline}
             </p>
+            <div className="flex items-center gap-3 mt-8">
+              <div className="h-px w-6 bg-gold-600 opacity-60" aria-hidden="true" />
+              <span className="font-body text-label-xs text-gold-600 uppercase-track">
+                Faith · Industry · Legacy
+              </span>
+            </div>
           </div>
 
+          {/* Navigate */}
           <div>
-            <p className="font-body text-label-xs text-navy-500 uppercase-track mb-5">
+            <p className="font-body text-label-xs text-navy-500 uppercase-track mb-6">
               Navigate
             </p>
-            <ul className="flex flex-col gap-3" role="list">
+            <ul className="flex flex-col gap-4" role="list">
               {footerLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -56,11 +66,12 @@ export async function Footer() {
             </ul>
           </div>
 
+          {/* Connect */}
           <div>
-            <p className="font-body text-label-xs text-navy-500 uppercase-track mb-5">
+            <p className="font-body text-label-xs text-navy-500 uppercase-track mb-6">
               Connect
             </p>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
               <Link
                 href="/connect"
                 className="font-body font-light text-body-sm text-navy-300 hover:text-gold-600 transition-colors duration-300"
@@ -93,6 +104,16 @@ export async function Footer() {
             </a>
           </p>
         </div>
+      </div>
+
+      {/* Editorial large wordmark */}
+      <div className="overflow-hidden border-t border-half border-navy-600" aria-hidden="true">
+        <p
+          className="font-display font-light text-navy-800 text-center leading-[0.85] py-4 select-none tracking-tight"
+          style={{ fontSize: "clamp(56px, 11vw, 148px)" }}
+        >
+          Chinonso Daniel.
+        </p>
       </div>
     </footer>
   );

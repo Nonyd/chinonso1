@@ -90,6 +90,8 @@ const config: Config = {
         "fade-up": "fadeUp 0.7s ease forwards",
         "fade-in": "fadeIn 0.5s ease forwards",
         "line-grow": "lineGrow 0.8s ease forwards",
+        "marquee": "marquee 35s linear infinite",
+        "marquee-reverse": "marqueeReverse 35s linear infinite",
       },
       keyframes: {
         fadeUp: {
@@ -103,6 +105,14 @@ const config: Config = {
         lineGrow: {
           "0%": { width: "0" },
           "100%": { width: "100%" },
+        },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        marqueeReverse: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
         },
       },
       transitionTimingFunction: {

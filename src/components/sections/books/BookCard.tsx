@@ -15,7 +15,7 @@ interface BookCardProps {
 export function BookCard({ book, index }: BookCardProps) {
   return (
     <motion.article
-      className="group bg-navy-800 border border-half border-navy-600 hover:border-gold-600 transition-colors duration-500 grid grid-cols-[180px_1fr] md:grid-cols-[220px_1fr]"
+      className="group bg-navy-800 border border-half border-navy-600 hover:border-gold-600 transition-colors duration-500 grid grid-cols-[180px_1fr] md:grid-cols-[220px_1fr] cursor-pointer"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

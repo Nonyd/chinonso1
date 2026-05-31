@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-10 py-20">
+    <div className="relative min-h-screen bg-navy-950 flex items-center justify-center px-10 py-20 overflow-hidden">
       <div className="max-w-[480px] w-full">
         <div className="flex items-center gap-3 mb-8">
           <div className="h-px w-8 bg-gold-600" aria-hidden="true" />

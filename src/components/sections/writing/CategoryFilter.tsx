@@ -38,7 +38,7 @@ export function CategoryFilter({ active }: { active: string }) {
           onClick={() => handleFilter(cat.value)}
           disabled={isPending}
           className={cn(
-            "font-body text-label-xs uppercase-track px-4 py-2.5 border border-half transition-colors duration-200",
+            "font-body text-label-xs uppercase-track px-4 py-2.5 border border-half transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed",
             active === cat.value || (cat.value === "all" && !active)
               ? "bg-gold-600 text-navy-700 border-gold-600"
               : "text-navy-300 border-navy-600 hover:border-navy-400 hover:text-cream-600"
